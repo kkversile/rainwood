@@ -293,7 +293,20 @@ export function Shell({ children }: { children: React.ReactNode }) {
   if (pathname === '/login') return <>{children}</>;
   if (pathname.startsWith('/agent')) return <>{children}</>;
   if (pathname.startsWith('/staff')) return <>{children}</>;
-  return <><div className="topbar">RainWood Hotels · Official direct booking</div><header className="siteHeader"><Link className="brand" href="/">{logoUrl ? <img className="siteLogo" src={apiAssetUrl(logoUrl)} alt="RainWood Hotels" style={{ display: 'block', maxWidth: '180px', maxHeight: '48px', width: 'auto', height: 'auto', objectFit: 'contain' }} /> : <>RAINWOOD <span>HOTELS</span></>}</Link><nav aria-label="Primary navigation">{visibleLinks.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}<StaffDashboardLink /></nav></header>{children}<footer><div><b>RainWood Hotels</b><p>Direct booking, transparent rates and reservation support.</p></div><div><Link href="/policies">Policies</Link> · <Link href="/contact">Contact</Link></div></footer></>;
+  return <>
+    <div className="topbar">RainWood Hotels · Official direct booking</div>
+    <header className="siteHeader"><Link className="brand" href="/">{logoUrl ? <img className="siteLogo" src={apiAssetUrl(logoUrl)} alt="RainWood Hotels" style={{ display: 'block', maxWidth: '180px', maxHeight: '48px', width: 'auto', height: 'auto', objectFit: 'contain' }} /> : <>RAINWOOD <span>HOTELS</span></>}</Link><nav aria-label="Primary navigation">{visibleLinks.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}<StaffDashboardLink /></nav></header>
+    {children}
+    <footer>
+      <div><b>RainWood Hotels</b><p>Direct booking, transparent rates and reservation support.</p></div>
+      <div>
+        <Link href="/policies">Policies</Link> · <Link href="/contact">Contact</Link>
+        {process.env.NEXT_PUBLIC_BASE_PATH === '/rainwood' && (
+          <p><a className="siteFooterCredit" href="https://dhisoft.in/case-studies/rainwood">Built by DHISOFT</a></p>
+        )}
+      </div>
+    </footer>
+  </>;
 }
 
 function StaffDashboardLink() {
