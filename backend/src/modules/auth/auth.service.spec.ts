@@ -21,8 +21,9 @@ function agent(overrides: Record<string, unknown> = {}) {
 describe('authentication policy', () => {
   it('allows a pending self-registered agent to log in', async () => {
     const user = agent({ passwordHash: await bcrypt.hash('password123', 4) });
-    const { service } = makeService(user);
+    const { service, prisma } = makeService(user);
     await expect(service.login(user.email, 'password123')).resolves.toEqual(expect.objectContaining({ accessToken: 'access-token', user: expect.objectContaining({ role: 'AGENT' }) }));
+    expect(prisma.$transaction).toHaveBeenCalledWith(expect.any(Function), { maxWait: 10_000, timeout: 10_000 });
   });
 
   it('keeps a deactivated agent blocked from login', async () => {

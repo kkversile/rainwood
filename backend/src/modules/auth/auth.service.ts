@@ -117,7 +117,7 @@ export class AuthService {
     const result = await this.p.$transaction(async (tx) => {
       await tx.user.update({ where: { id: user.id }, data: { failedLoginCount: 0, lockedUntil: null } });
       return this.issue(tx, user, familyId, meta);
-    });
+    }, { maxWait: 10_000, timeout: 10_000 });
     await this.p.auditLog.create({ data: { actorUserId: user.id, action: 'AUTH_LOGIN_SUCCEEDED', entityType: 'User', entityId: user.id, ipAddress: meta.ip, userAgent: meta.ua } });
     return result;
   }
