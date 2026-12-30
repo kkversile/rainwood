@@ -4,6 +4,8 @@ Production-oriented hotel direct-booking and reservation platform built with **N
 
 RainWood models the core commercial and operational concerns behind a hotel booking engine: discovery, room availability, pricing, temporary inventory holds, reservation creation, payment verification, vouchers, cancellations, reporting and external integration boundaries.
 
+Read the [RainWood Direct Booking Engine case study](https://dhisoft.in/case-studies/rainwood) on DHISOFT for a walkthrough of room search, inventory holds, and payment confirmation.
+
 ## Why this project matters
 
 Hotel booking software is not ordinary CRUD. Availability and reservation flows must protect inventory under concurrency, pricing must be calculated consistently, payment events must be idempotent, cancellations must restore inventory correctly, and operational events must remain traceable.
