@@ -1,4 +1,4 @@
-import { createHmac, randomUUID } from 'crypto';
+import { createHash, createHmac, randomUUID } from 'crypto';
 import { BadRequestException, InternalServerErrorException, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import Razorpay from 'razorpay';
@@ -54,11 +54,15 @@ export class RazorpayGateway implements PaymentGateway {
       key_id: this.config.getOrThrow('RAZORPAY_KEY_ID'),
       key_secret: this.config.getOrThrow('RAZORPAY_KEY_SECRET'),
     });
+    const receipt = input.reference.length <= 56
+      ? input.reference
+      : `rw_${createHash('sha256').update(input.reference).digest('hex').slice(0, 52)}`;
     try {
-      return await razorpay.orders.create({ amount: amountPaise, currency: input.currency, receipt: input.reference }) as unknown as Record<string, unknown>;
+      return await razorpay.orders.create({ amount: amountPaise, currency: input.currency, receipt }) as unknown as Record<string, unknown>;
     } catch (error: any) {
       const status = Number(error?.statusCode ?? error?.status ?? error?.error?.code);
       if (status === 401 || status === 403) throw new UnauthorizedException('Razorpay authentication failed');
+      if (status === 400) throw new BadRequestException(error?.error?.description ?? 'Razorpay order request was rejected');
       throw new InternalServerErrorException('Razorpay order creation failed');
     }
   }
